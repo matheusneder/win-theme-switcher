@@ -1,8 +1,8 @@
-# Cria a tarefa agendada "ThemeSwitcher" para o usuario atual (nao precisa de admin).
-# Dispara as 07:00, as 19:00 e no logon; se o PC estava desligado/suspenso no horario, roda assim que possivel.
+# Creates the "ThemeSwitcher" scheduled task for the current user (no admin needed).
+# Runs at 07:00, at 19:00 and at logon; if the PC was off/asleep at switch time, it runs as soon as possible.
 $script = Join-Path $PSScriptRoot 'theme-switch.ps1'
 
-# conhost --headless evita que uma janela de console pisque na tela.
+# conhost --headless keeps a console window from flashing on screen.
 $action = New-ScheduledTaskAction -Execute 'conhost.exe' `
     -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$script`""
 
@@ -19,7 +19,7 @@ $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" 
 
 Register-ScheduledTask -TaskName 'ThemeSwitcher' -Action $action -Trigger $triggers `
     -Settings $settings -Principal $principal -Force `
-    -Description 'Modo claro as 07:00, modo escuro as 19:00 e verificacao no logon.' | Out-Null
+    -Description 'Light mode at 07:00, dark mode at 19:00, and a check at logon.' | Out-Null
 
-Write-Host "Tarefa 'ThemeSwitcher' instalada. Aplicando o tema do horario atual..."
+Write-Host "Task 'ThemeSwitcher' installed. Applying the theme for the current time..."
 Start-ScheduledTask -TaskName 'ThemeSwitcher'

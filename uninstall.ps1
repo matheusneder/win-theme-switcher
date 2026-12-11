@@ -1,3 +1,3 @@
-# Remove a tarefa agendada "ThemeSwitcher".
+# Removes the "ThemeSwitcher" scheduled task.
 Unregister-ScheduledTask -TaskName 'ThemeSwitcher' -Confirm:$false
-Write-Host "Tarefa 'ThemeSwitcher' removida."
+Write-Host "Task 'ThemeSwitcher' removed."

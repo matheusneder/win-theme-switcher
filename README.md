@@ -1,12 +1,12 @@
 # win-theme-switcher
 
-Alterna o modo de cor do Windows 11 (apps e sistema): **claro às 07:00**, **escuro às 19:00**.
-No logon, o horário é verificado e o modo certo é aplicado. Se o PC estava desligado ou suspenso
-no horário da troca, ela acontece assim que ele voltar.
+Switches the Windows 11 color mode (apps and system): **light at 07:00**, **dark at 19:00**.
+At logon, the current time is checked and the right mode is applied. If the PC was off or asleep
+at switch time, the switch happens as soon as it is back.
 
-Funciona com uma Tarefa Agendada (`ThemeSwitcher`) no usuário atual, sem precisar de admin.
+It runs as a Scheduled Task (`ThemeSwitcher`) for the current user, with no admin rights needed.
 
-## Instalar / remover
+## Install / uninstall
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -16,12 +16,12 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 ```
 
-A tarefa aponta para `theme-switch.ps1` nesta pasta: se mover a pasta, rode `install.ps1` de novo.
+The task points to `theme-switch.ps1` in this folder: if you move the folder, run `install.ps1` again.
 
-## Uso manual
+## Manual use
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\theme-switch.ps1 -Mode Light   # ou Dark / Auto
+powershell -ExecutionPolicy Bypass -File .\theme-switch.ps1 -Mode Light   # or Dark / Auto
 ```
 
-Os horários ficam em `$LightStart` e `$DarkStart` no topo de `theme-switch.ps1`.
+The switch times are `$LightStart` and `$DarkStart` at the top of `theme-switch.ps1`.
